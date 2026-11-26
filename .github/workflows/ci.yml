@@ -1,0 +1,35 @@
+name: CI Pipeline ML
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Préparer les données
+        run: python main.py --step prepare
+
+      - name: Entraîner le modèle
+        run: python main.py --step train
+
+      - name: Évaluer le modèle
+        run: python main.py --step evaluate
+
+      - name: Pipeline complet
+        run: python main.py --step all
