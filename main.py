@@ -1,12 +1,18 @@
 import argparse
-from model_pipeline import (prepare_data, train_model, save_model,
-                            load_model, evaluate_model)
+from model_pipeline import (
+    prepare_data,
+    train_model,
+    save_model,
+    load_model,
+    evaluate_model,
+)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--step", required=True,
-                        choices=["prepare", "train", "evaluate", "all"])
+    parser.add_argument(
+        "--step", required=True, choices=["prepare", "train", "evaluate", "all"]
+    )
     args = parser.parse_args()
 
     x_train, x_test, y_train, y_test = prepare_data()
