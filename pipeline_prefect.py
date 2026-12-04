@@ -83,6 +83,13 @@ def evaluate(model, x_test, y_test):
     return mp.evaluate_model(model, x_test, y_test)
 
 
+# ---------- Task : API ----------
+@task(name="Lancer FastAPI")
+def start_api():
+    subprocess.run([sys.executable, "-m", "uvicorn", "app:app", "--reload",
+                    "--host", "0.0.0.0", "--port", "8000"], check=True)
+
+
 # ---------- Flows ----------
 @flow(name="install")
 def install_flow():
@@ -123,6 +130,11 @@ def all_flow():
     evaluate(model, x_test, y_test)
 
 
+@flow(name="api")
+def api_flow():
+    start_api()
+
+
 FLOWS = {
     "all": all_flow,
     "install": install_flow,
@@ -130,6 +142,7 @@ FLOWS = {
     "train": train_flow,
     "entrainement": train_flow,
     "evaluate": evaluate_flow,
+    "api": api_flow,
 }
 
 if __name__ == "__main__":

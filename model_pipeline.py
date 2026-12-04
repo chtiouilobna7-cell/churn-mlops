@@ -66,3 +66,16 @@ def evaluate_model(model, x_test, y_test):
     print("Recall   :", recall_score(y_test, y_pred))
     print("F1       :", f1_score(y_test, y_pred))
     print(confusion_matrix(y_test, y_pred))
+
+
+def predict(features, model, scaler):
+    """Prédit Exited (0 ou 1) pour un client décrit par un dictionnaire."""
+    colonnes = ["CreditScore", "Gender", "Age", "Tenure", "Balance",
+                "NumOfProducts", "HasCrCard", "IsActiveMember",
+                "EstimatedSalary", "Geography_Germany", "Geography_Spain"]
+    ligne = dict(features)
+    ligne["Gender"] = int(features["Gender"] == "Male")
+    ligne["Geography_Germany"] = int(features["Geography"] == "Germany")
+    ligne["Geography_Spain"] = int(features["Geography"] == "Spain")
+    x = pd.DataFrame([ligne])[colonnes].astype(float)
+    return int(model.predict(scaler.transform(x))[0])
